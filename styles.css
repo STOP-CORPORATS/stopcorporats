@@ -19,8 +19,8 @@
   --radius: 0px;
   --pad: 16px;
   --max: 920px;
-  --star-filter: grayscale(1) contrast(1.4);
   --wordmark: "Anton", "Arial Narrow", Impact, sans-serif;
+  --star: "Segoe UI Symbol", "Noto Sans Symbols", "Noto Sans Symbols 2", "DejaVu Sans", "Arial Unicode MS", sans-serif;
 }
 
 @font-face {
@@ -233,14 +233,21 @@ h2 {
 }
 
 .signs li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45em;
   font-size: 17px;
   line-height: 1.35;
 }
 
 .bullet {
-  display: inline-block;
-  margin-right: 0.35em;
-  filter: var(--star-filter);
+  flex: none;
+  width: 1em;
+  color: var(--text);
+  font-family: var(--star);
+  font-variant-emoji: text;
+  line-height: 1.35;
+  text-align: center;
 }
 
 .project {
@@ -289,6 +296,8 @@ h2 {
   border-radius: var(--radius);
   background: var(--example-bg);
   color: var(--accent);
+  font-family: var(--star);
+  font-variant-emoji: text;
   font-size: 22px;
 }
 
