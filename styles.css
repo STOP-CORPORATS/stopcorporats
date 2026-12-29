@@ -33,13 +33,17 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: clip;
 }
 
 a { color: var(--accent); text-decoration: underline; }
@@ -61,15 +65,23 @@ a:focus-visible {
 
 .skip:focus { top: 12px; }
 
+.hero,
+main,
+.footer {
+  width: min(100% - 24px, var(--max));
+  max-width: var(--max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .hero {
   background: var(--hero-bg);
-  width: min(100% - 24px, var(--max));
-  margin: 0 auto;
   padding: 28px 0 8px;
 }
 
 .wordmark {
   margin: 0;
+  width: 100%;
   text-align: center;
   font-family: var(--wordmark);
   font-weight: 400;
@@ -81,12 +93,6 @@ a:focus-visible {
   color: var(--text);
 }
 
-main,
-.footer {
-  width: min(100% - 24px, var(--max));
-  margin: 0 auto;
-}
-
 main {
   display: flex;
   flex-direction: column;
@@ -95,6 +101,7 @@ main {
 }
 
 .panel {
+  width: 100%;
   background: var(--card);
   color: var(--card-text);
   border: var(--border-width) solid var(--line);
@@ -191,6 +198,7 @@ h2 {
   flex-direction: column;
   height: 100%;
   min-width: 0;
+  overflow: hidden;
 }
 
 .card p { margin: 8px 0 0; }
@@ -374,10 +382,13 @@ h2 {
 @media (min-width: 720px) {
   :root { --pad: 20px; }
 
-  main, .footer { width: min(100% - 40px, var(--max)); }
+  .hero,
+  main,
+  .footer {
+    width: min(100% - 40px, var(--max));
+  }
 
   .hero {
-    width: min(100% - 40px, var(--max));
     padding-top: 40px;
     padding-bottom: 12px;
   }

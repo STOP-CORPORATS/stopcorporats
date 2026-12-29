@@ -145,5 +145,22 @@
     <p>Like this? Follow <a href="https://x.com/IbbyBenali" target="_blank" rel="noopener noreferrer">@IbbyBenali</a> on X · <a href="https://stopcorporats.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a></p>
     <a class="btn" href="https://x.com/intent/post?text=Someone%20who%20trades%20their%20conscience%20for%20corporate%20rewards.%20Meet%20the%20corporat.&amp;url=https%3A%2F%2Fstopcorporats.com" target="_blank" rel="noopener noreferrer">Share on X</a>
   </footer>
+  <script>
+    (function () {
+      var mark = document.querySelector(".wordmark");
+      if (!mark) return;
+      function fitWordmark() {
+        mark.style.fontSize = "";
+        var size = parseFloat(getComputedStyle(mark).fontSize);
+        while (mark.scrollWidth > mark.clientWidth && size > 18) {
+          size -= 1;
+          mark.style.fontSize = size + "px";
+        }
+      }
+      fitWordmark();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWordmark);
+      window.addEventListener("resize", fitWordmark);
+    })();
+  </script>
 </body>
 </html>
